@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Estimate the Right Dumpster Size for Your Project</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #dbeafe;
+            --size10: #16a34a;
+            --size15: #f97316;
+            --size20: #8b5cf6;
+            --size30: #dc2626;
+            --size40: #6b7280;
+            --florida-blue: #0f766e;
+            --light: #ffffff;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --gray-light: #f8fafc;
+            --border-radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: var(--dark);
+            line-height: 1.7;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e40af 0%, var(--primary) 100%);
+            color: white;
+            padding: 60px 40px 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            opacity: 0.1;
+        }
+
+        h1 {
+            font-size: 2.3rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 25px;
+            font-weight: 300;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+            border-bottom: 4px solid var(--primary);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* Philosophy Banner */
+        .philosophy-banner {
+            background: #eff6ff;
+            border-left: 6px solid var(--primary);
+            padding: 30px;
+            border-radius: 16px;
+            margin: 30px 0;
+        }
+
+        /* Dumpster Size Grid */
+        .size-section {
+            padding: 40px;
+        }
+
+        .size-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .size-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+            border-left: 6px solid;
+            transition: transform 0.3s ease;
+        }
+
+        .size-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .size10-card { border-left-color: var(--size10); }
+        .size15-card { border-left-color: var(--size15); }
+        .size20-card { border-left-color: var(--size20); }
+        .size30-card { border-left-color: var(--size30); }
+        .size40-card { border-left-color: var(--size40); }
+
+        .size-icon {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .size10-card .size-icon { color: var(--size10); }
+        .size15-card .size-icon { color: var(--size15); }
+        .size20-card .size-icon { color: var(--size20); }
+        .size30-card .size-icon { color: var(--size30); }
+        .size40-card .size-icon { color: var(--size40); }
+
+        .size-title {
+            font-size: 1.3rem;
+            color: var(--dark);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .size-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 2px;
+            background: var(--gray-light);
+        }
+
+        .price-range {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 20px 0 10px;
+        }
+
+        .size10-card .price-range { color: var(--size10); }
+        .size15-card .price-range { color: var(--size15); }
+        .size20-card .price-range { color: var(--size20); }
+        .size30-card .price-range { color: var(--size30); }
+        .size40-card .price-range { color: var(--size40); }
+
+        /* Visual Guide */
+        .visual-section {
+            padding: 40px;
+            background: #f8fafc;
+            border-top: 1px solid var(--gray-light);
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .visual-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .visual-item {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--primary);
+        }
+
+        .comparison-icon {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+
+        .pickup-truck {
+            display: inline-block;
+            padding: 8px 16px;
+            background: var(--gray-light);
+            border-radius: 50px;
+        }
+
+        /* Calculator Section */
+        .calc-section {
+            padding: 40px;
+            background: #ecfdf5;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .calc-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .calc-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 15px 0;
+        }
+
+        /* Project Guide */
+        .project-section {
+            padding: 40px;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+            border-bottom: 4px solid;
+        }
+
+        .project-garage { border-bottom-color: var(--size10); }
+        .project-kitchen { border-bottom-color: var(--size15); }
+        .project-roof { border-bottom-color: var(--size20); }
+        .project-construction { border-bottom-color: var(--size30); }
+
+        .rec-size {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+
+        .project-garage .rec-size { color: var(--size10); }
+        .project-kitchen .rec-size { color: var(--size15); }
+        .project-roof .rec-size { color: var(--size20); }
+        .project-construction .rec-size { color: var(--size30); }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 40px;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            text-align: center;
+        }
+
+        .resource-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .resource-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 14px 28px;
+            background: white;
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid var(--gray-light);
+        }
+
+        .resource-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+            color: #1e40af;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: #1e40af;
+            color: white;
+        }
+
+        /* Minimal Animation */
+        @keyframes gentlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .pulse-element {
+            animation: gentlePulse 4s infinite ease-in-out;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--gray);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--gray-light);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .size-section, .visual-section, .calc-section, .project-section, .cta-section {
+                padding: 25px;
+            }
+            
+            .size-grid, .visual-grid, .calc-grid, .project-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .resource-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .resource-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-icon">
+                <i class="fas fa-dumpster"></i>
+            </div>
+            <h1>How to Estimate the Right Dumpster Size for Your Project</h1>
+            <p class="tagline">10 yd • 15 yd • 20 yd • 30 yd • 40 yd • Volume Calculator • Project Guide</p>
+            <div style="background: rgba(255, 255, 255, 0.15); color: white; padding: 10px 20px; border-radius: 50px; display: inline-block; margin-top: 10px; font-size: 0.9rem;">
+                <i class="fas fa-ruler"></i> One Size Does Not Fit All
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">27</div>
+                <p style="color: var(--gray);">Cubic feet = 1 cubic yard</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">3-5</div>
+                <p style="color: var(--gray);">Pickup truck loads = 10 yards</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">20%</div>
+                <p style="color: var(--gray);">Overage savings with right size</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">2x</div>
+                <p style="color: var(--gray);">Cost of second rental</p>
+            </div>
+        </div>
+
+        <div class="philosophy-banner">
+            <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
+                <div style="font-size: 2.5rem;">
+                    <i class="fas fa-cubes" style="color: var(--primary);"></i>
+                </div>
+                <div>
+                    <h3 style="color: var(--dark); margin-bottom: 10px;">📦 A garage cleanout, a kitchen renovation, and a roofing tear-off each produce vastly different volumes and types of debris.</h3>
+                    <p style="color: var(--dark);">Renting a dumpster that's too small means paying for a second rental. Renting one that's too large means paying for unused space. This practical, visual guide helps homeowners and contractors accurately estimate the right dumpster size for their specific project—saving money, time, and unnecessary trips.</p>
+                </div>
+            </div>
+        </div>
+
+        <main class="size-section">
+            <h2 style="color: var(--dark); margin-bottom: 20px; text-align: center;">Common Dumpster Sizes & What Fits</h2>
+            
+            <div class="size-grid">
+                <div class="size-card size10-card">
+                    <div class="size-icon">
+                        <i class="fas fa-dumpster"></i>
+                    </div>
+                    <div class="size-title">10-Yard Dumpster</div>
+                    <p><strong>12' L x 8' W x 4' H</strong></p>
+                    <div class="price-range">$300 – $450</div>
+                    <ul style="list-style: none; margin-top: 20px;">
+                        <li style="padding: 8px 0;">✅ Single-room cleanout</li>
+                        <li style="padding: 8px 0;">✅ Basement/attic clutter</li>
+                        <li style="padding: 8px 0;">✅ Small deck demolition</li>
+                        <li style="padding: 8px 0;">✅ 3-5 pickup truck loads</li>
+                    </ul>
+                    <span class="size-badge">📏 Small projects</span>
+                </div>
+                
+                <div class="size-card size15-card">
+                    <div class="size-icon">
+                        <i class="fas fa-dumpster"></i>
+                    </div>
+                    <div class="size-title">15-Yard Dumpster</div>
+                    <p><strong>14' L x 8' W x 5' H</strong></p>
+                    <div class="price-range">$350 – $500</div>
+                    <ul style="list-style: none; margin-top: 20px;">
+                        <li style="padding: 8px 0;">✅ Garage cleanout</li>
+                        <li style="padding: 8px 0;">✅ Shed demolition</li>
+                        <li style="padding: 8px 0;">✅ Flooring removal</li>
+                        <li style="padding: 8px 0;">✅ 5-7 pickup truck loads</li>
+                    </ul>
+                    <span class="size-badge">🏠 Standard home projects</span>
+                </div>
+                
+                <div class="size-card size20-card pulse-element">
+                    <div class="size-icon">
+                        <i class="fas fa-dumpster"></i>
+                    </div>
+                    <div class="size-title">20-Yard Dumpster</div>
+                    <p><strong>22' L x 8' W x 4.5' H</strong></p>
+                    <div class="price-range">$400 – $600</div>
+                    <ul style="list-style: none; margin-top: 20px;">
+                        <li style="padding: 8px 0;">✅ Kitchen remodel</li>
+                        <li style="padding: 8px 0;">✅ Whole-home cleanout</li>
+                        <li style="padding: 8px 0;">✅ Roof tear-off (single layer)</li>
+                        <li style="padding: 8px 0;">✅ 7-10 pickup truck loads</li>
+                    </ul>
+                    <span class="size-badge">🔄 Most popular size</span>
+                </div>
+                
+                <div class="size-card size30-card">
+                    <div class="size-icon">
+                        <i class="fas fa-dumpster"></i>
+                    </div>
+                    <div class="size-title">30-Yard Dumpster</div>
+                    <p><strong>22' L x 8' W x 6' H</strong></p>
+                    <div class="price-range">$500 – $750</div>
+                    <ul style="list-style: none; margin-top: 20px;">
+                        <li style="padding: 8px 0;">✅ New construction</li>
+                        <li style="padding: 8px 0;">✅ Major renovation</li>
+                        <li style="padding: 8px 0;">✅ Large addition tear-off</li>
+                        <li style="padding: 8px 0;">✅ 12-15 pickup truck loads</li>
+                    </ul>
+                    <span class="size-badge">🏗️ Large projects</span>
+                </div>
+                
+                <div class="size-card size40-card">
+                    <div class="size-icon">
+                        <i class="fas fa-dumpster"></i>
+                    </div>
+                    <div class="size-title">40-Yard Dumpster</div>
+                    <p><strong>22' L x 8' W x 8' H</strong></p>
+                    <div class="price-range">$600 – $900</div>
+                    <ul style="list-style: none; margin-top: 20px;">
+                        <li style="padding: 8px 0;">✅ Commercial demolition</li>
+                        <li style="padding: 8px 0;">✅ Multi-unit cleanouts</li>
+                        <li style="padding: 8px 0;">✅ Large roofing projects</li>
+                        <li style="padding: 8px 0;">✅ 18-20 pickup truck loads</li>
+                    </ul>
+                    <span class="size-badge">🏭 Commercial scale</span>
+                </div>
+            </div>
+        </main>
+
+        <section class="visual-section">
+            <h2 style="color: var(--dark); margin-bottom: 20px; text-align: center;">📏 Visual Guide: Pickup Truck Comparison</h2>
+            
+            <div class="visual-grid">
+                <div class="visual-item">
+                    <h4 style="color: var(--dark); margin-bottom: 15px;">10-Yard Dumpster</h4>
+                    <div class="comparison-icon">
+                        <span class="pickup-truck">🚛</span>
+                        <span class="pickup-truck">🚛</span>
+                        <span class="pickup-truck">🚛</span>
+                        <span class="pickup-truck">🚛</span>
+                    </div>
+                    <p style="text-align: center;"><strong>≈ 4 pickup truck loads</strong></p>
+                </div>
+                
+                <div class="visual-item">
+                    <h4 style="color: var(--dark); margin-bottom: 15px;">15-Yard Dumpster</h4>
+                    <div class="comparison-icon">
+                        <span class="pickup-truck">🚛</span>
+                        <span class="pickup-truck">🚛</span>
+                        <span class="pickup-truck">🚛</span>
+                        <span class="pickup-truck">🚛</span>
+                        <span class="pickup-truck">🚛</span>
+                        <span class="pickup-truck">🚛</span>
+                    </div>
+                    <p style="text-align: center;"><strong>≈ 6 pickup truck loads</strong></p>
+                </div>
+                
+                <div class="visual-item">
+                    <h4 style="color: var(--dark); margin-bottom: 15px;">20-Yard Dumpster</h4>
+                    <div class="comparison-icon">
+                        <span class="pickup-truck">🚛</span>
+                        <span class="pickup-truck">🚛</span>
+                        <span class="pickup-truck">🚛</span>
+                        <span class="pickup-truck">🚛</span>
+                        <span class="pickup-truck">🚛</span>
+                        <span class="pickup-truck">🚛</span>
+                        <span class="pickup-truck">🚛</span>
+                        <span class="pickup-truck">🚛</span>
+                    </div>
+                    <p style="text-align: center;"><strong>≈ 8 pickup truck loads</strong></p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; padding: 20px; background: white; border-radius: 12px;">
+                <p><i class="fas fa-calculator" style="color: var(--primary); margin-right: 10px;"></i> <strong>Standard pickup truck:</strong> 1.5 – 2.5 cubic yards capacity (level load). Use this as your baseline estimate.</p>
+            </div>
+        </section>
+
+        <section class="calc-section">
+            <h2 style="color: var(--dark); margin-bottom: 20px; text-align: center;">🧮 Quick Volume Calculator</h2>
+            
+            <div class="calc-grid">
+                <div class="calc-card">
+                    <div style="font-size: 2rem; color: var(--primary); margin-bottom: 10px;">📐</div>
+                    <h4 style="color: var(--dark);">Measure in Feet</h4>
+                    <p>Length × Width × Height = Cubic Feet</p>
+                    <div class="calc-number">÷ 27</div>
+                    <p>= Cubic Yards</p>
+                </div>
+                
+                <div class="calc-card">
+                    <div style="font-size: 2rem; color: var(--primary); margin-bottom: 10px;">🛋️</div>
+                    <h4 style="color: var(--dark);">Furniture Estimate</h4>
+                    <p>Sofa: 15-25 cu ft<br>Mattress: 20-30 cu ft<br>Dresser: 25-40 cu ft</p>
+                </div>
+                
+                <div class="calc-card">
+                    <div style="font-size: 2rem; color: var(--primary); margin-bottom: 10px;">🏗️</div>
+                    <h4 style="color: var(--dark);">Debris Density</h4>
+                    <p>Light: furniture, wood<br>Medium: mixed C&D<br>Heavy: concrete, dirt</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; padding: 20px; background: white; border-radius: 12px; border-left: 4px solid var(--primary);">
+                <p><strong>Example calculation:</strong> 10 ft x 12 ft x 4 ft pile = 480 cu ft ÷ 27 = <strong>17.8 yards</strong> → Round up to 20-yard dumpster.</p>
+            </div>
+        </section>
+
+        <section class="project-section">
+            <h2 style="color: var(--dark); margin-bottom: 20px; text-align: center;">Project Match: Find Your Size</h2>
+            
+            <div class="project-grid">
+                <div class="project-card project-garage">
+                    <div style="font-size: 2rem; color: var(--size10); margin-bottom: 10px;">🔧</div>
+                    <h4 style="color: var(--dark);">Garage Cleanout</h4>
+                    <p>2-car garage, shelving, boxes, tools</p>
+                    <div class="rec-size">10-15 Yards</div>
+                    <p style="color: var(--gray);">Typical: 10-12 ft x 20 ft x 4 ft</p>
+                </div>
+                
+                <div class="project-card project-kitchen">
+                    <div style="font-size: 2rem; color: var(--size15); margin-bottom: 10px;">🍳</div>
+                    <h4 style="color: var(--dark);">Kitchen Remodel</h4>
+                    <p>Cabinets, countertops, flooring, appliances</p>
+                    <div class="rec-size">15-20 Yards</div>
+                    <p style="color: var(--gray);">Includes disposal of old cabinets</p>
+                </div>
+                
+                <div class="project-card project-roof">
+                    <div style="font-size: 2rem; color: var(--size20); margin-bottom: 10px;">🏠</div>
+                    <h4 style="color: var(--dark);">Roof Tear-Off</h4>
+                    <p>Single layer asphalt shingles, underlayment</p>
+                    <div class="rec-size">20-30 Yards</div>
+                    <p style="color: var(--gray);">1,500-2,000 sq ft roof ≈ 20 yards</p>
+                </div>
+                
+                <div class="project-card project-construction">
+                    <div style="font-size: 2rem; color: var(--size30); margin-bottom: 10px;">🏚️</div>
+                    <h4 style="color: var(--dark);">Full Home Renovation</h4>
+                    <p>Drywall, studs, flooring, fixtures</p>
+                    <div class="rec-size">30-40 Yards</div>
+                    <p style="color: var(--gray);">1,500+ sq ft home</p>
+                </div>
+            </div>
+        </section>
+
+        <section style="padding: 40px; background: #fefce8;">
+            <h2 style="color: var(--dark); margin-bottom: 20px; text-align: center;">⚠️ Common Sizing Mistakes</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px;">
+                <div style="background: white; padding: 25px; border-radius: 12px;">
+                    <p style="font-weight: 700; color: #dc2626;">❌ Underestimating volume</p>
+                    <p style="color: var(--gray);">A "small" garage cleanout often fills 10-15 yards. Second rental doubles your cost.</p>
+                </div>
+                
+                <div style="background: white; padding: 25px; border-radius: 12px;">
+                    <p style="font-weight: 700; color: #dc2626;">❌ Ignoring weight limits</p>
+                    <p style="color: var(--gray);">Concrete, dirt, and roofing are heavy. 10 yards of concrete = 20 tons (over typical limit).</p>
+                </div>
+                
+                <div style="background: white; padding: 25px; border-radius: 12px;">
+                    <p style="font-weight: 700; color: #dc2626;">❌ Overfilling</p>
+                    <p style="color: var(--gray);">Debris must be level with top of dumpster. Overfilled = not picked up.</p>
+                </div>
+                
+                <div style="background: white; padding: 25px; border-radius: 12px;">
+                    <p style="font-weight: 700; color: #dc2626;">❌ Space constraints</p>
+                    <p style="color: var(--gray);">30-yard dumpster requires 22 ft x 8 ft footprint. Measure before ordering.</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; padding: 20px; background: white; border-radius: 12px;">
+                <p><i class="fas fa-gavel" style="color: #eab308; margin-right: 10px;"></i> <strong>Overweight charges:</strong> Most dumpster rentals include 1-2 tons. Exceeding weight limit costs $50-100 per additional ton.</p>
+            </div>
+        </section>
+
+        <section style="padding: 40px; background: #ecfdf5;">
+            <h2 style="color: var(--dark); margin-bottom: 20px; text-align: center;">📋 Quick Reference Card</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                <div style="background: white; padding: 20px; border-radius: 12px;">
+                    <p style="font-weight: 700; color: var(--size10);">10 Yard</p>
+                    <p>Attic, basement, small deck</p>
+                </div>
+                <div style="background: white; padding: 20px; border-radius: 12px;">
+                    <p style="font-weight: 700; color: var(--size15);">15 Yard</p>
+                    <p>Garage, shed, flooring</p>
+                </div>
+                <div style="background: white; padding: 20px; border-radius: 12px;">
+                    <p style="font-weight: 700; color: var(--size20);">20 Yard</p>
+                    <p>Kitchen, whole-home cleanout, roof</p>
+                </div>
+                <div style="background: white; padding: 20px; border-radius: 12px;">
+                    <p style="font-weight: 700; color: var(--size30);">30 Yard</p>
+                    <p>Major renovation, addition</p>
+                </div>
+                <div style="background: white; padding: 20px; border-radius: 12px;">
+                    <p style="font-weight: 700; color: var(--size40);">40 Yard</p>
+                    <p>Commercial, large demolition</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <h3 style="color: var(--dark); margin-bottom: 15px;">Still Unsure? Get Expert Guidance</h3>
+            <p style="color: var(--gray); margin-bottom: 20px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Many dumpster and junk removal companies offer free on-site estimates. They can assess your debris volume and recommend the right size—often saving you money compared to guessing.
+            </p>
+            
+            <div class="resource-links">
+                <a href="https://freedomjunkremoval.net/" class="resource-btn btn-primary">
+                    <i class="fas fa-hot-tub"></i> Hot tub Removal,
+                </a>
+                <a href="https://g.co/kgs/ZeWQpM1" class="resource-btn">
+                    <i class="fas fa-map-marker-alt"></i> GMB
+                </a>
+                <a href="https://matrixdestinynet.github.io/Guide-to-Permits-for-Demolition/" class="resource-btn">
+                    <i class="fab fa-github"></i> Github Repositary
+                </a>
+            </div>
+            
+            <div style="margin-top: 30px; padding: 20px; background: white; border-radius: 12px; font-size: 0.9rem; color: var(--gray);">
+                <i class="fas fa-lightbulb" style="color: var(--primary); margin-right: 8px;"></i>
+                <strong>Pro tip:</strong> When in doubt, size up. The cost difference between 15 and 20 yards is often less than $50–$100—far cheaper than a second rental.
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 Dumpster Size Guide | Pricing estimates based on national averages | Updated February 2026</p>
+            <p style="margin-top: 10px;">This information is for educational purposes. Actual dumpster dimensions and pricing vary by provider and region.</p>
+        </footer>
+    </div>
+</body>
+</html>
